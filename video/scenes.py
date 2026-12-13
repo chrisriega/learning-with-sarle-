@@ -21,8 +21,8 @@ def scene(**kw):
 scene(
     id="s00", chapter="Intro", title="",
     beats=[
-        "This is the story of how I built my first AI agent: an English tutor that lives on WhatsApp and helps my parents, Rosario and Juan, with their English course.",
-        "By the end of this video, you'll know every piece, every word, and why I built it this way.",
+        'This is the story of how I built my first AI product: an English tutor that lives on WhatsApp, and helps my parents, Rosario and Juan, with their English course.',
+        "You don't need a technical background. I'll explain every piece in plain words, and why I built it this way.",
     ],
     terms=[],
     html="""
@@ -30,7 +30,7 @@ scene(
   <div class="tc-left">
     <div class="kicker">Building my first AI agent</div>
     <h1 class="big">How I built an AI English tutor<br>that lives on <span class="g">WhatsApp</span></h1>
-    <div class="sub" data-b="1">Every piece · every word · and why it was built this way</div>
+    <div class="sub" data-b="1">Every piece explained in plain words, and why it was built this way</div>
   </div>
   <div class="phone">
     <div class="phone-top">Tutor de Inglés</div>
@@ -44,21 +44,21 @@ scene(
 scene(
     id="s01", chapter="The short answer", title="How did I do it? The 30-second answer",
     beats=[
-        "If someone asks me how I did it, here is the short answer.",
-        "Rosario sends a WhatsApp message: text, a voice note, or a photo of her book.",
-        "A service called Kapso passes it to my server, which runs in the cloud on Railway.",
-        "My Python code, the brain, loads her profile, her conversation, and the pages of her book, and sends it all to Claude, the AI.",
-        "Claude writes an explanation in Spanish, can ask my code to save her progress, and the reply travels back to her phone.",
-        "Everything else in this video is the detail behind those five steps.",
+        "If someone asks me how I did it, here's the short version.",
+        'Rosario sends a WhatsApp message: a text, a voice note, or a photo of her book.',
+        'Kapso, a service that connects apps to WhatsApp, hands it to my program, which runs on Railway, a service that keeps it online all day.',
+        'My program, the brain, gathers what the AI needs: who she is, what they talked about, and the pages of her book. Then it sends everything to Claude, the AI.',
+        'Claude writes an explanation in Spanish, asks my program to save her progress, and the answer goes back to her phone.',
+        'The rest of this video zooms into each of those steps.',
     ],
     terms=[],
     html="""
 <div class="flow5">
   <div class="node n-phone" data-b="1"><div class="ico">📱</div><b>Rosario's WhatsApp</b><span>text · voice note · photo</span></div>
   <div class="arr" data-b="2">→</div>
-  <div class="node n-kapso" data-b="2"><div class="ico">🔌</div><b>Kapso</b><span>the pipe to WhatsApp</span></div>
+  <div class="node n-kapso" data-b="2"><div class="ico">🔌</div><b>Kapso</b><span>connects apps to WhatsApp</span></div>
   <div class="arr" data-b="2">→</div>
-  <div class="node n-cloud" data-b="2"><div class="ico">☁️</div><b>My server</b><span>server.py on Railway</span></div>
+  <div class="node n-cloud" data-b="2"><div class="ico">☁️</div><b>My server</b><span>always online on Railway</span></div>
   <div class="arr" data-b="3">→</div>
   <div class="node n-brain" data-b="3"><div class="ico">🧠</div><b>The brain</b><span>tutor.py · handle_message</span></div>
   <div class="arr" data-b="3">⇄</div>
@@ -78,10 +78,10 @@ scene(
 scene(
     id="s02", chapter="Chapter 1 · Foundations", title="The basic words: LLM, API, key, tokens",
     beats=[
-        "First, the basic words. Claude is an LLM, a large language model: an AI that reads text and writes text.",
-        "I don't use it through the chat website. My program talks to it through the API: a way for one program to talk to another over the internet.",
-        "To prove it's me, my code sends an API key, a secret password. It never goes inside the code, in a chat, or on GitHub.",
-        "Claude reads and writes in tokens: small pieces of text, about three quarters of a word. I pay for every token I send, and output tokens cost five times more.",
+        'First, some basic words. Claude is an LLM, a large language model: an AI that reads and writes text. Think of it as a very smart tutor you can hire by the minute.',
+        "My program doesn't use the chat website. It talks to Claude through the API: a direct line between two programs, like a business account instead of walking into the store.",
+        "To prove the request is mine, it sends an API key: a secret password tied to my account and my credit card. That's why it must never be shared.",
+        'Claude charges by tokens: small pieces of words, a bit like a taxi meter. I pay for what I send and for what Claude writes back, and its writing costs five times more.',
     ],
     terms=[
         term(0, "LLM", "An AI that reads and writes text"),
@@ -107,9 +107,9 @@ scene(
 scene(
     id="s03", chapter="Chapter 1 · Foundations", title="Big idea #1: Claude has no memory",
     beats=[
-        "The most important idea of all: Claude has no memory. Every API call starts from zero.",
-        "So if the tutor seems to remember Rosario, that memory is my code and my files, never the model.",
-        "Keep that in mind, because almost every file in this project exists to give Claude the context it can't keep by itself.",
+        'The most important idea of all: Claude has no memory. Every request starts from a blank page, like a tutor with amnesia.',
+        "So when the tutor seems to remember Rosario, that memory isn't the AI. It's my program, and the files it keeps.",
+        'Remember this, because almost everything I built exists to remind Claude, every single time, of what it needs to know.',
     ],
     terms=[
         term(0, "Context", "Everything Claude can see in one request"),
@@ -131,11 +131,11 @@ scene(
 scene(
     id="s04", chapter="Chapter 1 · Foundations", title="My toolbox on the Mac",
     beats=[
-        "Then I set up my computer. The terminal is a window where I type commands instead of clicking.",
-        "I installed Python, the programming language, and VS Code, the editor where I write it. I typed the code myself, without AI help, to learn.",
-        "I created a virtual environment: a private box of libraries just for this project. When I see {(.venv)|dot venv} in the terminal, I'm inside the box.",
-        "With pip, Python's installer, I added the anthropic library, also called the SDK: code Anthropic wrote so calling Claude is easy.",
-        "And I saved my key as an environment variable in a settings file called {~/.zshrc|Z S H R C}, so my code can read it without the key ever being written down.",
+        'Then I set up my computer. The terminal is a window where you type instructions, instead of clicking buttons.',
+        'I installed Python, the programming language I wrote the tutor in, and VS Code, the app where I write it. I typed the code myself, to really learn.',
+        "I created a virtual environment: a separate toolbox just for this project, so it doesn't mix with anything else on my computer.",
+        "With pip, Python's installer, I added the anthropic library, also called the SDK: ready-made code from the makers of Claude, so I don't have to build the connection myself.",
+        'Finally, I stored my secret key as an environment variable, in a settings file on my Mac. The program can read it, but the key is never written inside the code.',
     ],
     terms=[
         term(0, "Terminal", "A window where I type commands"),
@@ -166,11 +166,11 @@ scene(
 scene(
     id="s05", chapter="Chapter 1 · Foundations", title="My first program",
     beats=[
-        "My first program was just a few lines.",
-        "It creates a client: the object that connects to Claude.",
-        "Then it sends a request: which model, the maximum length of the answer, and a list of messages. Each message has a role: user is the person, assistant is Claude.",
-        "The response comes back in content blocks, plus the usage: how many tokens went in and out. My first question cost about three hundredths of a cent.",
-        "I chose Claude Haiku, the cheap and fast model, because the topic isn't hard.",
+        'My first program was only a few lines.',
+        'First, it creates a client: the piece that opens the line to Claude.',
+        'Then it sends a request with three things: which model to use, how long the answer can be, and the message. Each message is labeled: user is the person, assistant is Claude.',
+        'The answer comes back with a receipt, called usage: how many tokens went in and out. My first question cost about three hundredths of a cent.',
+        "I picked Claude Haiku, the cheapest and fastest model, because beginner English doesn't need the most powerful one.",
     ],
     terms=[
         term(1, "Client", "The object in my code that connects to Claude"),
@@ -197,10 +197,10 @@ scene(
 scene(
     id="s06", chapter="Chapter 2 · The system prompt", title="Giving Claude permanent instructions",
     beats=[
-        "With no instructions, Claude answered like a textbook: long, technical, and in English. So I added a system prompt: permanent instructions sent with every request.",
-        "Mine says: explain in Spanish, give the book's answers in English, make sure they understand why, and never give the exercise answer directly.",
-        "I wrote it in Spanish, which helps Claude answer in Spanish.",
-        "But I learned a hard rule: prompts guide, code guarantees. Claude sometimes ignored my rules, like using double asterisks for bold, which WhatsApp shows wrong. Anything that must always happen goes in code.",
+        'Without instructions, Claude answered like a textbook: long, technical, and in English. So I wrote a system prompt: a permanent job description, sent with every message.',
+        "It says: explain in Spanish, give the book's answers in English, make sure they understand why, and never just hand over the answer to an exercise.",
+        'I wrote it in Spanish, which nudges Claude to reply in Spanish.',
+        'And I learned an important product lesson: instructions guide, code guarantees. Claude sometimes ignored a rule, like using a bold format that looks broken on WhatsApp. So anything that must always happen, I fix with code.',
     ],
     terms=[
         term(0, "System prompt", "Permanent instructions that shape how the AI behaves"),
@@ -234,10 +234,10 @@ scene(
 scene(
     id="s07", chapter="Chapter 3 · Conversation memory", title="Faking memory with a list",
     beats=[
-        "To have a real conversation, I keep a list called history, with every message so far.",
-        "Each turn, I add the new question, send the whole list, and add Claude's answer to it. Claude reads everything again, and seems to remember.",
-        "The catch: more turns mean more input tokens, so more cost.",
-        "Later I added limits. After six hours of silence, a fresh conversation starts, and only the last forty messages are kept, so cost can't grow forever.",
+        'To hold a real conversation, my program keeps a list called history: every message so far.',
+        'Each time Rosario writes, it adds her message, sends the whole list to Claude, and saves the answer too. Claude rereads everything, so it looks like it remembers.',
+        'The catch: the longer the chat, the more it rereads, and the more it costs.',
+        "So I added limits. After six hours of silence, the chat starts fresh, and only the last forty messages are kept. Cost can't grow forever.",
     ],
     terms=[
         term(0, "Messages / history", "The list that makes up the conversation"),
@@ -266,9 +266,9 @@ scene(
 scene(
     id="s08", chapter="Chapter 4 · The books", title="Grounding: answering from her real textbook",
     beats=[
-        "Next, the books. I wanted the tutor to answer from Rosario's actual textbook, not from general knowledge. That's called grounding, and it prevents hallucinations: confident answers that are false.",
-        "First I tried text extraction, with a library called pypdf. It found zero characters, because my textbook is a scan: just pictures of pages.",
-        "The fix was vision. Claude can look at pages as images. I send each PDF as a document block, encoded in base64, which turns a file into text.",
+        "Next, the books. I wanted the tutor to teach from Rosario's real textbook, not from general knowledge. That's called grounding, like an open-book exam. It prevents hallucinations: confident answers that are simply wrong.",
+        'My first try was to pull the text out of the PDF. It found zero letters, because the textbook is scanned: just photos of pages.',
+        'The fix was vision: Claude can look at pages like images. So I send the PDF itself, converted into a format called base64, which lets a file travel as text.',
     ],
     terms=[
         term(0, "Grounding", "Making the AI answer from my documents"),
@@ -289,9 +289,9 @@ scene(
 scene(
     id="s09", chapter="Chapter 4 · The books", title="Is it too big? Caching, and why no RAG",
     beats=[
-        "But how big is a unit? Before spending money, I used count tokens, a free call that measures. One unit, textbook plus workbook, is about thirty-three thousand tokens.",
-        "That fits easily, so I send the whole unit. And with prompt caching, content I resent a few minutes ago costs much less. My logs proved it: four new tokens, thirty-four thousand from the cache.",
-        "Why not RAG, where you search your documents and send only the matching pieces? Because a unit is small enough to send whole. That's simpler, and more accurate. RAG makes sense when the material is too big, like many books.",
+        'But how much does a unit cost to send? I measured it first, with a free tool called count tokens. One unit, textbook plus workbook, is about thirty-three thousand tokens: well within what Claude can read at once.',
+        'So I send the whole unit. And thanks to prompt caching, a kind of repeat discount, rereading the same pages a few minutes later costs much less. In my logs, almost everything came from the cache.',
+        "You may hear about RAG, where a system searches the documents and sends only the matching pieces. I didn't need it: one unit is small enough to send whole, which is simpler and more accurate. RAG makes sense for huge libraries.",
     ],
     terms=[
         term(0, "count_tokens", "A free call that measures cost before spending"),
@@ -317,10 +317,10 @@ scene(
 scene(
     id="s10", chapter="Chapter 5 · Profiles", title="One profile per person",
     beats=[
-        "Rosario and Juan are at different levels and units, so each needs a profile. Saved data like that is called state.",
-        "I store it in JSON, a simple text format for data, in a file called profiles dot json.",
-        "I separated content from users. The books live in folders by level and unit. A profile just points to them, and a function builds the right file path.",
-        "So when Rosario moves to unit twelve, I add two PDFs and change one number. No code changes.",
+        'Rosario and Juan are at different levels, so each one has a profile. Saved information like that is called state.',
+        'Profiles live in a simple text file called {profiles.json|profiles dot json}. JSON is just a tidy way to write data, like a mini spreadsheet.',
+        'I kept content separate from people. The books sit in folders by level and unit, and each profile simply points to the right one.',
+        'So when Rosario moves to unit twelve, I add two PDFs and change one number. No code changes.',
     ],
     terms=[
         term(0, "State", "Saved data about each user"),
@@ -348,10 +348,10 @@ scene(
 scene(
     id="s11", chapter="Chapter 6 · Tools", title="From chatbot to agent: tools",
     beats=[
-        "Now, the step that turns a chatbot into an agent. A chatbot only talks. An agent also does things, by using tools.",
-        "A tool is a function my code runs, which Claude can ask for. Mine are save progress, get progress, and set current topic.",
-        "I describe each tool to Claude with a name, a description, and an input schema: what information it needs, like the topic, whether the answer was correct, and a note.",
-        "The key idea: Claude decides, my code does. Claude never touches my files. It only asks.",
+        'Now, the step that turns a chatbot into an agent. A chatbot only talks. An agent can also take actions.',
+        'Those actions are called tools: buttons my program offers to Claude. Mine are save progress, check progress, and set the current topic.',
+        'For each tool, I give Claude a short description: its name, what it does, and what information it needs, like the topic, and whether the answer was right.',
+        'The key idea: Claude decides, my code does. Claude never touches my files. It only asks, and my program does the work.',
     ],
     terms=[
         term(0, "Agent", "An LLM that uses tools in a loop to reach a goal"),
@@ -382,12 +382,12 @@ scene(
 scene(
     id="s12", chapter="Chapter 6 · Tools", title="The agent loop",
     beats=[
-        "Here is the agent loop. My code sends the message, and the list of tools, to Claude.",
-        "If Claude needs a tool, it stops with the reason tool use, and says which tool, and with what inputs.",
-        "My dispatcher, a function called run tool, looks at the name and runs the right Python function.",
-        "The result goes back to Claude as a tool result, and the loop repeats.",
-        "When Claude stops for any other reason, it has finished, and the text goes to Rosario. One message can go around the loop several times: for example, get progress first, then save progress.",
-        "The progress files are long-term memory: they last forever, while the history lasts one conversation.",
+        "Here's how that works, step by step. This is the agent loop. My program sends Rosario's message, plus the list of tools.",
+        'If Claude wants to use a tool, it pauses, and says which one, and with what information.',
+        'My program runs that tool: for example, saving her score.',
+        'Then it reports the result back to Claude, and Claude continues.',
+        "When Claude doesn't need any more tools, it's done, and the answer goes to Rosario. One message can loop several times: check progress first, then save it.",
+        'Those progress files are long-term memory: they last forever, while the chat history is short-term.',
     ],
     terms=[
         term(1, "stop_reason", "Why Claude stopped: \"tool_use\" or finished"),
@@ -420,10 +420,10 @@ scene(
 scene(
     id="s13", chapter="Chapter 7 · Voice notes", title="Voice notes: a pipeline",
     beats=[
-        "Claude can't hear audio. So for voice notes, I built a pipeline: a fixed chain of steps.",
-        "The voice note goes to ElevenLabs, a speech-to-text service, which returns the words, and the language.",
+        "Claude can't hear audio. So for voice notes, I built a pipeline: a fixed chain of steps, like an assembly line.",
+        'The voice note goes to ElevenLabs, a speech-to-text service, which turns it into words, and detects the language.',
         "If she speaks Spanish, it's a question. If she speaks English, it's speaking practice, and the tutor corrects it.",
-        "Because Claude only gets text, it can correct grammar and vocabulary, but not pronunciation. And that's a second API key, also kept in the {~/.zshrc|Z S H R C} file.",
+        'Since Claude only gets the words, it can correct grammar and vocabulary, but not pronunciation. ElevenLabs needs its own secret key, stored the same way.',
     ],
     terms=[
         term(0, "Pipeline", "A fixed chain of steps"),
@@ -452,10 +452,10 @@ scene(
 scene(
     id="s14", chapter="Chapter 8 · Brain and channel", title="Splitting the code: one brain, many channels",
     beats=[
-        "Up to here, everything lived in one program that asked questions in the terminal. WhatsApp needs something different: one message in, one reply out.",
-        "So I split the code. {tutor.py|tutor dot py} is the brain: the prompt, the tools, the books, and one main function, handle message, which takes who is writing, plus the text, audio, or photo, and returns a reply. It never asks or prints anything.",
-        "{chat.py|chat dot py} is a thin channel, for testing in the terminal. Later, {server.py|server dot py} became a second channel, for WhatsApp. Both call the same brain.",
-        "And since each WhatsApp message arrives on its own, the conversation is saved per person, in a conversations folder, and loaded again for the next message.",
+        'Up to here, everything was one program I used in the terminal. WhatsApp works differently: one message comes in, one reply goes out.',
+        'So I split the code into a brain and channels. {tutor.py|tutor dot py} is the brain: the instructions, the tools, the books, and one main function, handle message, that takes a message and returns a reply.',
+        'Channels are the ways messages arrive. {chat.py|chat dot py} is for testing on my computer, and {server.py|server dot py} is for WhatsApp. Both use the same brain, like one call center with two phone lines.',
+        "And since every WhatsApp message arrives on its own, each person's conversation is saved in a file, and loaded again for the next message.",
     ],
     terms=[
         term(1, "handle_message", "One message in → one reply out"),
@@ -480,10 +480,10 @@ scene(
 scene(
     id="s15", chapter="Chapter 9 · The webhook server", title="How WhatsApp reaches my code",
     beats=[
-        "How does WhatsApp reach my code? With a webhook: a web address where another service sends me messages automatically.",
-        "{server.py|server dot py} is a server: a program that stays on, waiting. I built it with Flask, a Python library for servers. It has a route, slash webhook, that runs a function whenever a POST request arrives, meaning: here's some data.",
-        "It answers two hundred, which means OK, right away, and handles the message in a background thread, so WhatsApp never waits or resends.",
-        "It remembers message I Ds to ignore duplicates, and a lock lets only one message use the brain at a time. If something fails, try and except sends a friendly: please send it again, instead of silence.",
+        'How does a WhatsApp message reach my program? Through a webhook: an address where another service delivers messages automatically, like a doorbell.',
+        'My server is a program that stays on, waiting for the bell. I built it with Flask, a popular Python tool for this. When a message arrives at the address {/webhook|slash webhook}, it runs my code.',
+        "It replies OK right away, that's the code {200|two hundred}, and works on the answer in the background. That way WhatsApp never waits, and never sends the message twice.",
+        'It also ignores repeated messages, handles one message at a time so nothing gets mixed up, and if something fails, Rosario gets a friendly: please send it again, instead of silence.',
     ],
     terms=[
         term(0, "Webhook", "A URL another service POSTs messages to"),
@@ -514,13 +514,13 @@ scene(
 scene(
     id="s16", chapter="Chapter 10 · Live on WhatsApp", title="Kapso, keys and signatures",
     beats=[
-        "To connect to WhatsApp, you normally need a Meta developer account. Meta kept locking mine, so I used Kapso: a company with an approved WhatsApp setup, that acts as the pipe between WhatsApp and my server. It gave the tutor a US phone number.",
-        "My code sends replies through Kapso's API, with a Kapso API key.",
-        "Kapso also signs every message with a webhook secret. My server recalculates that signature, called an H MAC, and rejects anything that doesn't match, with a four oh one. So strangers who find the address can't talk to my tutor.",
-        "A separate file, phones dot json, says who is writing, by phone number. profiles dot json says what that person studies.",
+        "So, what is Kapso? To put a bot on WhatsApp, you normally need an approved account with Meta, the company behind WhatsApp. Meta kept locking my sign-up. Kapso is a company that's already approved: it's the bridge between WhatsApp and my server.",
+        'Kapso does three jobs for me. It gave the tutor its own phone number. It forwards every message Rosario sends to my server. And it delivers my replies back to her WhatsApp, using my Kapso key.',
+        "Kapso also signs every message, like a wax seal, using a shared secret. My server checks that seal and rejects anything fake. So strangers who find the address can't talk to my tutor.",
+        'One more file, {phones.json|phones dot json}, matches each phone number to a person. The profile then says what that person studies.',
     ],
     terms=[
-        term(0, "Kapso", "An approved pipe between WhatsApp and my server"),
+        term(0, "Kapso", "An approved bridge between WhatsApp and my server"),
         term(2, "Webhook secret", "A shared random password used to sign messages"),
         term(2, "HMAC signature", "Proof a message really came from Kapso"),
         term(3, "phones.json", "Phone number → person (gitignored)"),
@@ -529,27 +529,34 @@ scene(
 <div class="flow5">
   <div class="node n-phone" data-b="0"><div class="ico">📱</div><b>WhatsApp</b><span>Rosario</span></div>
   <div class="arr" data-b="0">→</div>
-  <div class="node" data-b="0"><div class="ico">Ⓜ️</div><b>Meta</b></div>
-  <div class="arr" data-b="0">→</div>
-  <div class="node n-kapso" data-b="0"><div class="ico">🔌</div><b>Kapso</b><span>+1 US number</span></div>
-  <div class="arr" data-b="2">→<small>signed</small></div>
-  <div class="node n-cloud" data-b="2"><div class="ico">🛡️</div><b>signature_ok?</b><span>✓ continue · ✗ 401</span></div>
+  <div class="node" data-b="0"><div class="ico">Ⓜ️</div><b>Meta</b><span>owns WhatsApp</span></div>
+  <div class="arr" data-b="0">⇄</div>
+  <div class="node n-kapso" data-b="0"><div class="ico">🌉</div><b>Kapso</b><span>approved bridge</span></div>
+  <div class="arr" data-b="2">⇄<small>sealed 🔏</small></div>
+  <div class="node n-cloud" data-b="2"><div class="ico">🛡️</div><b>My server</b><span>checks the seal<br>✓ continue · ✗ reject</span></div>
 </div>
-<div class="returnline" data-b="1">⟵ reply: requests.post(Kapso send API, header X-API-Key: KAPSO_API_KEY)</div>
-<div class="row gap center" data-b="3" style="margin-top:30px">
-  <div class="card"><b>phones.json</b><br><code>"51987654321": "rosario"</code><br><small>who is writing</small></div>
-  <div class="arr">→</div>
-  <div class="card"><b>profiles.json</b><br><code>"rosario": {"unit": 12, …}</code><br><small>what she studies</small></div>
+<div class="row gap" style="margin-top:34px;align-items:stretch">
+  <div class="jobs" data-b="1">
+    <div class="jobs-title">What Kapso does for me</div>
+    <div class="job">📞 Gives the tutor its own phone number</div>
+    <div class="job">➡️ Forwards Rosario's messages to my server</div>
+    <div class="job">⬅️ Delivers my replies back to her WhatsApp <small>(with my Kapso key)</small></div>
+    <div class="job" data-b="2">🔏 Seals every message so fakes are rejected</div>
+  </div>
+  <div class="col gap" data-b="3" style="justify-content:center">
+    <div class="card"><b>phones.json</b> · who is writing<br><code>"51987654321": "rosario"</code></div>
+    <div class="card"><b>profiles.json</b> · what she studies<br><code>"rosario": {"unit": 12, …}</code></div>
+  </div>
 </div>""")
 
 # ---------------------------------------------------------------- 17 Media
 scene(
     id="s17", chapter="Chapter 11 · Photos and voice", title="Photos and voice notes on WhatsApp",
     beats=[
-        "On the first real test, Rosario sent voice notes and photos of her book, and the tutor could only read text. So I added media.",
-        "The server asks Kapso for a download link using the media I D, and saves the file. A voice note goes through ElevenLabs. A photo is turned into base64, so Claude can see it.",
-        "The history saves only a short note, photo sent, never the image itself. So it isn't re-sent, and paid for, on every turn.",
-        "Now the tutor recognized workbook page seventy-six, and guided her through it, step by step.",
+        'On the first real test, Rosario sent voice notes and photos of her book, but the tutor only read text. So I added media.',
+        'When a file arrives, my server asks Kapso for it, and downloads it. A voice note goes to ElevenLabs to become words. A photo is converted, so Claude can see it.',
+        "The chat history saves only a short note, photo sent, not the image itself. Otherwise I'd pay to send the same photo again with every message.",
+        'Now the tutor recognized workbook page seventy-six, and guided her through it, step by step.',
     ],
     terms=[
         term(1, "Media ID", "Kapso's label for a file, used to download it"),
@@ -577,48 +584,47 @@ scene(
 scene(
     id="s18", chapter="Chapter 12 · The cloud", title="From my laptop to Railway",
     beats=[
-        "At first, the server ran on my laptop. A free tunnel, called cloudflared, gave it a temporary public address. But when the Mac slept, the tunnel died, the address changed, and the tutor went silent.",
-        "So I deployed it, meaning I moved it to a computer in the cloud that's always on: Railway.",
-        "Railway pulls my code from GitHub, and redeploys on every push. A private disk, called a volume, holds the books, profiles, progress and conversations, which never go to GitHub.",
-        "My five keys live in Railway's variables. A Procfile starts the server with gunicorn, one worker and four threads, so the lock and the duplicate check still work. And {requirements.txt|requirements dot text} lists the libraries to install. It costs five dollars a month, plus the Claude API.",
+        'At first, the server ran on my laptop. A free tunnel gave it a temporary public address. But when the laptop went to sleep, the tutor went silent.',
+        'So I moved it to Railway. Railway is a hosting service: it rents me a computer in the cloud that never sleeps, for five dollars a month, plus what Claude charges.',
+        'Railway does four jobs for me. It runs my server all day, at a fixed address. Every time I upload new code to GitHub, it updates automatically. It gives me a private disk, called a volume, for the books, profiles and progress. And it keeps my secret keys safe in its settings.',
+        'Two small files tell Railway what to do: {requirements.txt|requirements dot text} lists the tools to install, and the Procfile says how to start the server.',
     ],
     terms=[
-        term(0, "Tunnel", "A temporary public URL that forwards to my laptop"),
-        term(1, "Deploy", "Moving my program to an always-on cloud computer"),
+        term(1, "Railway / hosting", "Renting an always-on computer in the cloud"),
+        term(1, "Deploy", "Moving my program onto that computer"),
         term(2, "Volume", "A private disk in the cloud: /data"),
-        term(3, "Procfile / gunicorn", "How Railway starts the server"),
-        term(3, "requirements.txt", "The list of libraries to install"),
+        term(3, "Procfile · requirements.txt", "How to start the server · what to install"),
     ],
     html="""
 <div class="row gap center" data-b="0">
-  <div class="card warn">💻 laptop server.py → 🚇 tunnel (trycloudflare.com)<br><small>Mac sleeps → tunnel dies → new URL → silence ✗</small></div>
+  <div class="card warn">💻 laptop + temporary tunnel address<br><small>laptop sleeps → address dies → tutor goes silent ✗</small></div>
 </div>
-<div class="row gap center" style="margin-top:28px">
-  <div class="box" data-b="2"><div class="ico">🐙</div><b>GitHub</b><span>CARE1208/english-tutor-agent</span></div>
-  <div class="arr" data-b="2">git push →</div>
-  <div class="rail" data-b="1">
-    <div class="rail-title">🚂 Railway · always on</div>
-    <div class="row gap">
-      <div class="card" data-b="2"><b>Service (code)</b><br><small>redeploys on every push</small></div>
-      <div class="card" data-b="2"><b>Volume /data</b><br><small>books/ · profiles.json · phones.json<br>progress/ · conversations/</small></div>
+<div class="row gap center" style="margin-top:26px;align-items:center">
+  <div class="box" data-b="2"><div class="ico">🐙</div><b>GitHub</b><span>my code</span></div>
+  <div class="arr" data-b="2">push →<small>auto-update</small></div>
+  <div class="jobs rail" data-b="1">
+    <div class="jobs-title">🚂 Railway · a rented cloud computer that never sleeps · $5/month</div>
+    <div class="jobgrid">
+      <div class="job" data-b="2">🟢 Runs my server 24/7 at a fixed address</div>
+      <div class="job" data-b="2">🔄 Updates itself on every GitHub push</div>
+      <div class="job" data-b="2">🗄️ Private disk (volume): books, profiles, progress</div>
+      <div class="job" data-b="2">🔑 Keeps my secret keys in its settings</div>
     </div>
     <div class="row gap" data-b="3">
-      <div class="card"><b>Variables</b><br><small>5 keys + DATA_DIR=/data</small></div>
-      <div class="card"><b>Procfile</b><br><small>gunicorn · 1 worker · 4 threads</small></div>
-      <div class="card"><b>requirements.txt</b><br><small>libraries to install</small></div>
+      <div class="card"><b>requirements.txt</b> · tools to install</div>
+      <div class="card"><b>Procfile</b> · how to start the server</div>
     </div>
   </div>
-</div>
-<div class="note" data-b="3">english-tutor-agent-production.up.railway.app · $5/month + Claude API</div>""")
+</div>""")
 
 # ---------------------------------------------------------------- 19 Git & security
 scene(
     id="s19", chapter="Git and security", title="Saving my work, and keeping keys safe",
     beats=[
-        "All along, I used Git to save snapshots of my code, called commits, and GitHub to store them online.",
-        "My routine after each stage: git add the files by name, git commit with a message, and git push to upload.",
-        "A file called dot git ignore lists what must never be uploaded: the books, because they're big and copyrighted; progress and conversations, because they're personal; and the keys.",
-        "My security rules: keys never in code, never in chats. If one leaks, rotate it: make a new one, and delete the old. I learned that one the hard way.",
+        'Along the way, I used Git, which saves snapshots of my code, like save points in a game, and GitHub, which stores them online.',
+        'After each step I did three things: add the files I changed; commit, which takes the snapshot with a note; and push, which uploads it.',
+        "A file called {.gitignore|dot git ignore} is my do-not-upload list: the books, because they're copyrighted; the progress and conversations, because they're private; and anything with keys.",
+        'My security rules: keys never in the code, and never in a chat. If one leaks, rotate it: create a new one, and delete the old. I learned that the hard way.',
     ],
     terms=[
         term(0, "Commit", "A saved snapshot of my code"),
@@ -642,11 +648,11 @@ scene(
 scene(
     id="s20", chapter="The whole project", title="Every file, and why it exists",
     beats=[
-        "So here is every file, and why it exists.",
-        "{tutor.py|tutor dot py} is the brain. {chat.py|chat dot py} and {server.py|server dot py} are the two channels.",
-        "profiles dot json says what each person studies, and phones dot json says who is writing.",
-        "The books folder holds the PDFs, the progress folder is long-term memory, and the conversations folder is short-term memory.",
-        "And for the cloud: {requirements.txt|requirements dot text}, the Procfile, and dot git ignore. Every file answers one question, and Claude only ever sees what my code chooses to send.",
+        "So here's every file, and the question it answers.",
+        '{tutor.py|tutor dot py} is the brain. {chat.py|chat dot py} and {server.py|server dot py} are the two ways in.',
+        "{profiles.json|profiles dot json} says what each person studies. {phones.json|phones dot json} says who's writing.",
+        'The books folder holds the PDFs. The progress folder is long-term memory, and the conversations folder is short-term memory.',
+        'And for Railway: the requirements list, the Procfile, and the do-not-upload list. Claude only ever sees what my program chooses to send.',
     ],
     terms=[],
     html="""
@@ -669,10 +675,10 @@ scene(
 scene(
     id="s21", chapter="Lessons from the bugs", title="What the bugs taught me",
     beats=[
-        "A few lessons from the bugs.",
-        "Read a traceback, Python's error report, from the bottom up: the last line says what went wrong.",
-        "A hint once gave away the answer. The model followed the words of my rule, not its intent. So I showed it a bad hint, and a good hint. Every test like that is an eval: find a failure, fix it, test again.",
-        "And check the simple things first. A broken key turned out to be two lines glued together in my settings file, because it had no final line break.",
+        'A few lessons from the bugs.',
+        'When Python crashes, it prints an error report called a traceback. Read it from the bottom: the last line says what went wrong.',
+        "Once, a hint gave away the answer. Claude followed the words of my rule, not its spirit. So I showed it a bad hint and a good hint. Each test like that is an eval: find a failure, fix it, test again. It's quality assurance for AI.",
+        'And check the simple things first. A broken key turned out to be two lines accidentally glued together in a settings file.',
     ],
     terms=[
         term(1, "Traceback", "Python's error report: read it bottom-up"),
@@ -692,19 +698,19 @@ scene(
 scene(
     id="s22", chapter="Recap", title="The four big ideas",
     beats=[
-        "Let's put it all together. The four big ideas.",
-        "One: Claude has no memory. The memory is my code and my files.",
-        "Two: tokens are money. Send only what's needed, and cache what repeats.",
-        "Three: an agent is an LLM plus tools, in a loop. Claude decides, my code does.",
-        "Four: an agent is a pipeline, and Claude is only the middle box.",
-        "So next time someone asks how I built it, I can say: I built a Python brain that gives Claude the right book pages, memory, and tools, and connected it to WhatsApp through a webhook server running in the cloud.",
+        "Let's put it all together. Four big ideas.",
+        'One: the AI has no memory. The memory is my program and my files.',
+        "Two: tokens are money. Send only what's needed, and reuse what repeats.",
+        'Three: an agent is an AI plus tools, in a loop. The AI decides, my code does.',
+        "Four: it's an assembly line, and the AI is just one station in the middle.",
+        'So if someone asks how I built it, I can say: I built a program that gives Claude the right book pages, memory, and tools, and connected it to WhatsApp through Kapso, running nonstop on Railway.',
     ],
     terms=[],
     html="""
 <div class="grid4">
-  <div class="idea" data-b="1"><div class="num">1</div><b>No memory</b><span>memory = my code + my files</span></div>
+  <div class="idea" data-b="1"><div class="num">1</div><b>No memory</b><span>memory = my program + my files</span></div>
   <div class="idea" data-b="2"><div class="num">2</div><b>Tokens are money</b><span>send only what's needed · cache</span></div>
   <div class="idea" data-b="3"><div class="num">3</div><b>LLM + tools in a loop</b><span>Claude decides, my code does</span></div>
-  <div class="idea" data-b="4"><div class="num">4</div><b>A pipeline</b><span>Claude is the middle box</span></div>
+  <div class="idea" data-b="4"><div class="num">4</div><b>An assembly line</b><span>the AI is one station in the middle</span></div>
 </div>
-<div class="quote" data-b="5">"I built a Python brain that gives Claude the right book pages, memory and tools, and connected it to WhatsApp through a webhook server running in the cloud."</div>""")
+<div class="quote" data-b="5">"I built a program that gives Claude the right book pages, memory and tools, and connected it to WhatsApp through Kapso, running nonstop on Railway."</div>""")

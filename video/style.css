@@ -126,3 +126,8 @@ h1.big{font-size:84px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
 .diamond.sm{width:260px;height:240px;font-size:21px;line-height:1.25}
 .gitrow{gap:12px}.gitrow .arr{font-size:24px}.gitrow .box{min-width:130px;padding:16px}
 .nowrap{white-space:nowrap}
+.jobs{background:#1a1430;border:2px solid #b38bff;border-radius:20px;padding:20px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.jobs-title{font-size:25px;font-weight:800;color:#c9a8ff}
+.job{font-size:23px;background:#131d33;border-radius:12px;padding:10px 16px}.job small{color:#9fb0d4;font-size:18px}
+.jobgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.jobs.rail .card{font-size:21px;padding:12px 16px}

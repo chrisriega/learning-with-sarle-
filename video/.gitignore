@@ -1,0 +1,10 @@
+__pycache__/
+html/
+frames/
+sheets/
+stills/
+jobs.json
+frames.txt
+audio.txt
+audio/*.wav
+narration.wav

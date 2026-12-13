@@ -22,16 +22,31 @@ def sentences(text):
     return out
 
 def timeline(s, dur):
-    """beat start times and subtitle chunks [(start, text)] for a scene with audio length dur."""
+    """beat start times and subtitle chunks [(start, text)]. Uses ElevenLabs word timings when present."""
+    wp = os.path.join(HERE, "words", s["id"] + ".json")
+    if os.path.exists(wp):
+        words = [w for w in json.load(open(wp)) if w.get("type") == "word"]
+        idx = 0; beats = []; subs = []
+        for b in s["beats"]:
+            sp_words = spoken(b).split()
+            st = words[min(idx, len(words) - 1)]["start"]
+            beats.append(LEAD + max(0, st - 0.15))
+            # subtitle chunks: map shown sentences onto spoken word positions proportionally
+            chunks = sentences(shown(b)); total_c = sum(len(c) for c in chunks); acc = 0
+            for c in chunks:
+                wi = idx + int(round(len(sp_words) * acc / max(1, total_c)))
+                subs.append((LEAD + words[min(wi, len(words) - 1)]["start"] - 0.1, c))
+                acc += len(c)
+            idx += len(sp_words)
+        return beats, subs
     texts = [spoken(b) for b in s["beats"]]
     total = sum(len(t) for t in texts)
     beats, subs, acc = [], [], 0
     for b, t in zip(s["beats"], texts):
-        start = LEAD + dur * acc / total
-        beats.append(start)
-        sh = sentences(shown(b)); sp_len = len(t); sacc = 0
+        beats.append(LEAD + dur * acc / total)
+        sh = sentences(shown(b)); sacc = 0
         for chunk in sh:
-            subs.append((LEAD + dur * (acc + sp_len * sacc / max(1, len(shown(b)))) / total, chunk))
+            subs.append((LEAD + dur * (acc + len(t) * sacc / max(1, len(shown(b)))) / total, chunk))
             sacc += len(chunk) + 1
         acc += len(t)
     return beats, subs
@@ -99,42 +114,35 @@ def stills():
 
 def render():
     write_html()
-    from playwright.sync_api import sync_playwright
     fdir = os.path.join(HERE, "frames"); os.makedirs(fdir, exist_ok=True)
+    for f in os.listdir(fdir): os.remove(os.path.join(fdir, f))
     adir = os.path.join(HERE, "audio")
-    concat, wavs = [], []
-    with sync_playwright() as p:
-        br = p.chromium.launch(); pg = br.new_page(viewport={"width": 1920, "height": 1080})
-        for s in SCENES:
-            mp3 = os.path.join(adir, s["id"] + ".mp3")
-            dur = duration(mp3)
-            total = LEAD + dur + TAIL
-            beats, subs = timeline(s, dur)
-            # padded audio
-            wav = os.path.join(adir, s["id"] + ".wav")
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-af",
-                            f"adelay={int(LEAD*1000)}:all=1,apad=whole_dur={total}", "-ar", "48000", "-ac", "2", wav], check=True)
-            wavs.append(wav)
-            # sample times: animate after each event, hold otherwise
-            events = [0.0] + beats + [st for st, _ in subs] + [total - 0.3]
-            ts = set()
-            for e in events:
-                k = 0
-                while k / FPS <= ANIM + 1e-6:
-                    t = e + k / FPS
-                    if t < total: ts.add(round(t, 4))
-                    k += 1
-            ts = sorted(ts)
-            pg.goto("file://" + os.path.join(HERE, "html", s["id"] + ".html")); pg.wait_for_timeout(200)
-            for j, t in enumerate(ts):
-                pg.evaluate("([t,b,s,tot])=>setT(t,b,s,tot)", [t, beats, subs, total])
-                fn = os.path.join(fdir, f"{s['id']}_{j:04d}.jpg")
-                pg.screenshot(path=fn, type="jpeg", quality=92)
-                nxt = ts[j + 1] if j + 1 < len(ts) else total
-                concat.append(f"file '{fn}'\nduration {nxt - t:.4f}")
-            print(s["id"], f"{total:.1f}s", len(ts), "frames", flush=True)
-        br.close()
-    concat.append(f"file '{fn}'")  # concat demuxer quirk: repeat last file
+    concat, wavs, jobs = [], [], []
+    for s in SCENES:
+        mp3 = os.path.join(adir, s["id"] + ".mp3")
+        dur = duration(mp3); total = LEAD + dur + TAIL
+        beats, subs = timeline(s, dur)
+        wav = os.path.join(adir, s["id"] + ".wav")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-af",
+                        f"adelay={int(LEAD*1000)}:all=1,apad=whole_dur={total}", "-ar", "48000", "-ac", "2", wav], check=True)
+        wavs.append(wav)
+        events = [0.0] + beats + [st for st, _ in subs] + [total - 0.3]
+        ts = set()
+        for e in events:
+            k = 0
+            while k / FPS <= ANIM + 1e-6:
+                t = e + k / FPS
+                if 0 <= t < total: ts.add(round(t, 4))
+                k += 1
+        ts = sorted(ts); frames = []
+        for j, t in enumerate(ts):
+            fn = os.path.join(fdir, f"{s['id']}_{j:04d}.jpg"); frames.append([t, fn])
+            nxt = ts[j + 1] if j + 1 < len(ts) else total
+            concat.append(f"file '{fn}'\nduration {nxt - t:.4f}")
+        jobs.append({"html": os.path.join(HERE, "html", s["id"] + ".html"), "beats": beats,
+                     "subs": subs, "total": total, "frames": frames})
+    node(jobs)
+    concat.append(concat[-1].split("\n")[0])
     open(os.path.join(HERE, "frames.txt"), "w").write("\n".join(concat))
     open(os.path.join(HERE, "audio.txt"), "w").write("\n".join(f"file '{w}'" for w in wavs))
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", "audio.txt",
